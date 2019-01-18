@@ -1,10 +1,11 @@
 # Nice SQL code for data wrangling
 
-## SQL RegEx for height data
+1. SQL RegEx for height data
 
 Source: @jonloyens on data.world [baseball dataset](https://data.world/jonloyens/an-intro-to-dataworld-dataset/workspace/query?queryid=b2d894cc-a921-44f5-b779-533e83a55b2c)
 
-`WITH Cleaned as (
+```
+WITH Cleaned as (
   SELECT Name,
     CAST(replace(Height, "([0-9]+)\'.*", "$1") as decimal) as Feet,
     CASE 
@@ -18,5 +19,6 @@ SELECT c.Name as Name, (Feet * 12 + Inches) as Inches, s.AssistsPerGame as Assis
   JOIN DataDotWorldBBallStats as s ON c.Name = s.Name
 )
 
-SELECT * from JoinedAndCleaned order by Inches desc`
+SELECT * from JoinedAndCleaned order by Inches desc
+```
 
